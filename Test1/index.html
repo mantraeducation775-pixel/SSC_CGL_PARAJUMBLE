@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SSC Parajumble Quiz</title>
+
+<style>
+body{margin:0;font-family:Arial;}
+.header{background:#2f3e75;color:white;padding:15px;font-size:18px;}
+
+.container{display:flex;height:90vh;}
+
+.leftPanel{
+width:50%;
+padding:20px;
+border-right:2px solid #ccc;
+overflow-y:auto;
+background:#f7f7f7;
+}
+
+.rightPanel{
+width:50%;
+padding:20px;
+overflow-y:auto;
+}
+
+.question{
+margin-bottom:25px;
+padding:15px;
+border:1px solid #ddd;
+border-radius:6px;
+background:white;
+}
+
+.option{margin:8px 0;}
+
+button{
+padding:10px 25px;
+background:#2f3e75;
+color:white;
+border:none;
+cursor:pointer;
+font-size:16px;
+}
+
+.correct{color:green;font-weight:bold;}
+.wrong{color:red;font-weight:bold;}
+
+.result{margin-top:20px;font-size:18px;font-weight:bold;}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+SSC Parajumble Practice (Q1-25)
+</div>
+
+<div class="container">
+
+<div class="leftPanel" id="questionText"></div>
+
+<div class="rightPanel" id="quizArea"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+text:`A. However, the most consumed tea in the world is Indian tea.<br>
+B. Tea was originated in China.<br>
+C. India is the largest producer.<br>
+D. This is because of climate.`,
+options:["BACD","CBAD","DCAB","ABCD"],
+answer:"BACD"
+},
+
+{
+text:`P. the south pole of the Moon<br>
+Q. where no man has been<br>
+R. Artemis mission will explore<br>
+S. where ice exists`,
+options:["SRQP","QPSR","PRQS","RPSQ"],
+answer:"RPSQ"
+},
+
+{
+text:`P. Applied arts require functionality<br>
+Q. They belonged to higher class<br>
+R. Fine art is aesthetic<br>
+S. Categories of art exist<br>
+T. Artists challenged ideas<br>
+U. Art is divided into two`,
+options:["RPSTUQ","SURPTQ","SUPQRT","SRPUTQ"],
+answer:"SRPUTQ"
+},
+
+{
+text:`a. Researchers found poor health<br>
+b. Sleep loss affects body<br>
+c. Make time for sleep<br>
+d. Sleep deprivation harms`,
+options:["d,a,c,b","d,a,b,c","d,c,a,b","d,c,b,a"],
+answer:"d,a,b,c"
+},
+
+{
+text:`a. Peace relates to happiness<br>
+b. We need peace<br>
+c. Peace gives attributes<br>
+d. Mind needs peace`,
+options:["bcda","dacb","bdca","dcba"],
+answer:"bdca"
+},
+
+{
+text:`A. bitter experiences<br>
+B. guide them<br>
+C. successful people believe<br>
+D. no failure`,
+options:["CDAB","BDAC","CBDA","CBAD"],
+answer:"CBAD"
+},
+
+{
+text:`R. knowledge so far<br>
+A. limited about endocrine<br>
+B. hormones are messengers<br>
+C. glands make hormones<br>
+D. influence body`,
+options:["CABD","BCDA","ACBD","ABCD"],
+answer:"ACBD"
+},
+
+{
+text:`The initial days are not / P / Q / R / S`,
+options:["PRSQ","RQPS","PSRQ","QPSR"],
+answer:"PSRQ"
+},
+
+{
+text:`P. paintings of Raza<br>
+Q. considered one of<br>
+R. pioneers of art<br>
+S. blended modernism`,
+options:["PQRS","RPSQ","PSQR","QRPS"],
+answer:"QRPS"
+},
+
+{
+text:`a. society corrupted<br>
+b. responsibility strong people<br>
+c. responsibility exists<br>
+d. they can improve`,
+options:["cbad","dcba","acbd","abcd"],
+answer:"acbd"
+},
+
+{
+text:`The people of ______ to survive`,
+options:[
+"this island are deprived of essential commodities needed remote",
+"remote island are deprived of essential commodities needed this",
+"this remote island are deprived of essential commodities needed",
+"this remote island are needed essential commodities deprived of"
+],
+answer:"this remote island are deprived of essential commodities needed"
+},
+
+{
+text:`Raman story sequence`,
+options:["SRPQ","PQSR","QPRS","QPSR"],
+answer:"QPSR"
+},
+
+{
+text:`I missed the ______`,
+options:[
+"bus which I board and had to wait for an usually hour",
+"bus I usually board which had to wait for an hour and",
+"hour and had to wait for an bus which I usually board",
+"bus which I usually board and had to wait for an hour"
+],
+answer:"bus which I usually board and had to wait for an hour"
+},
+
+{
+text:`The youth ______`,
+options:[
+"today are leading a miserable life of",
+"are today leading of a miserable life",
+"of today are leading a miserable life",
+"today are leading of a miserable life"
+],
+answer:"today are leading a miserable life of"
+},
+
+{
+text:`O,P,Q,R,S sequence`,
+options:["SRPOQ","PSORQ","POQRS","SROPQ"],
+answer:"POQRS"
+},
+
+{
+text:`Observatories sequence`,
+options:["BCDA","DCBA","ACDB","CBDA"],
+answer:"CBDA"
+},
+
+{
+text:`Animal research`,
+options:["aecdb","ecdba","adebc","edcba"],
+answer:"adebc"
+},
+
+{
+text:`Travelling advantage`,
+options:["RQPS","PSQR","RPSQ","SQPR"],
+answer:"RPSQ"
+},
+
+{
+text:`Illiteracy sequence`,
+options:["ABCD","CBAD","DABC","BADC"],
+answer:"DABC"
+},
+
+{
+text:`Cake sentence`,
+options:["RPQOS","QOSRP","OPQRS","SRPQO"],
+answer:"RPQOS"
+},
+
+{
+text:`Ayub Khan`,
+options:["SORQP","SPORQ","POSRQ","ROPQS"],
+answer:"SORQP"
+},
+
+{
+text:`Small family`,
+options:["CADB","BACD","CBDA","ACBD"],
+answer:"CADB"
+},
+
+{
+text:`Technology`,
+options:["RPQO","RPOQ","POQR","ORQP"],
+answer:"POQR"
+},
+
+{
+text:`Boss meeting`,
+options:["DCBAE","DACEB","BACED","ACEDB"],
+answer:"DACEB"
+},
+
+{
+text:`Bus office`,
+options:["DACEB","ACEBD","EBADC","BADEC"],
+answer:"ACEBD"
+}
+
+];
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion(){
+
+let q = questions[currentQuestion];
+
+// LEFT SIDE TEXT
+document.getElementById("questionText").innerHTML = `
+<h3>Question ${currentQuestion+1}</h3>
+<p>${q.text}</p>
+`;
+
+// RIGHT SIDE OPTIONS
+let html = `<div class="question">
+<b>Choose correct order:</b><br>`;
+
+q.options.forEach((opt,i)=>{
+html += `
+<div class="option">
+<input type="radio" name="option" value="${opt}"> ${opt}
+</div>`;
+});
+
+html += `<button onclick="nextQuestion()">Next</button>
+<div id="analysis"></div>
+</div>`;
+
+document.getElementById("quizArea").innerHTML = html;
+}
+
+function nextQuestion(){
+
+let selected = document.querySelector('input[name="option"]:checked');
+let analysis = document.getElementById("analysis");
+
+if(!selected){
+alert("Select answer first!");
+return;
+}
+
+if(selected.value == questions[currentQuestion].answer){
+score++;
+analysis.innerHTML="<span class='correct'>✔ Correct</span>";
+}else{
+analysis.innerHTML="<span class='wrong'>✘ Wrong</span><br>Correct: "+questions[currentQuestion].answer;
+}
+
+setTimeout(()=>{
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+loadQuestion();
+}else{
+document.getElementById("quizArea").innerHTML=
+"<div class='result'>Final Score: "+score+" / "+questions.length+"</div>";
+document.getElementById("questionText").innerHTML="<h2>Quiz Finished</h2>";
+}
+},1000);
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

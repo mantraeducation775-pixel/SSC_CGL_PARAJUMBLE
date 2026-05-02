@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SSC Parajumble Quiz</title>
+
+<style>
+body{margin:0;font-family:Arial;}
+.header{background:#2f3e75;color:white;padding:15px;font-size:18px;}
+
+.container{display:flex;height:90vh;}
+
+.leftPanel{
+width:50%;
+padding:20px;
+border-right:2px solid #ccc;
+overflow-y:auto;
+background:#f7f7f7;
+}
+
+.rightPanel{
+width:50%;
+padding:20px;
+overflow-y:auto;
+}
+
+.question{
+margin-bottom:25px;
+padding:15px;
+border:1px solid #ddd;
+border-radius:6px;
+background:white;
+}
+
+.option{margin:8px 0;}
+
+button{
+padding:10px 25px;
+background:#2f3e75;
+color:white;
+border:none;
+cursor:pointer;
+font-size:16px;
+}
+
+.correct{color:green;font-weight:bold;}
+.wrong{color:red;font-weight:bold;}
+
+.result{margin-top:20px;font-size:18px;font-weight:bold;}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+SSC Parajumble Practice (Q1-25)
+</div>
+
+<div class="container">
+
+<div class="leftPanel" id="questionText"></div>
+
+<div class="rightPanel" id="quizArea"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+
+{
+text:`(P) kindness and empathy<br>
+(Q) in a world that can be<br>
+(O) bring light and positivity<br>
+(R) harsh and challenging`,
+options:["PORQ","ROQP","QRPO","QROP"],
+answer:"QROP"
+},
+
+{
+text:`A. It contains high levels of Vitamin A and D.<br>
+B. Cod liver oil is used to treat arthritis.<br>
+C. Made from cod fish liver.<br>
+D. It is a nutritional supplement.`,
+options:["ABCD","CBAD","DCAB","BACD"],
+answer:"DCAB"
+},
+
+{
+text:`O: population is expected to triple<br>
+P: in next 50 years<br>
+Q: among poorest countries<br>
+R: population shrinkage<br>
+S: rich countries will see`,
+options:["POSQR","RSOPQ","SPORQ","QOPSR"],
+answer:"QOPSR"
+},
+
+{
+text:`P. an open mind<br>
+Q. seek it with<br>
+O. for personal growth<br>
+R. knowledge is powerful`,
+options:["PQRO","ORPQ","QROP","ROQP"],
+answer:"ROQP"
+},
+
+{
+text:`A. Fancy dress ball arranged<br>
+B. Shock for girl<br>
+C. Married a month<br>
+D. He shot himself`,
+options:["BCDA","ABCD","BCAD","DACB"],
+answer:"BCAD"
+},
+
+{
+text:`A. beliefs in children<br>
+B. remains in stress<br>
+C. importance of education<br>
+D. education strongest force`,
+options:["DCAB","DABC","CBAD","CABD"],
+answer:"CABD"
+},
+
+{
+text:`P. the sun<br>
+Q. to our planet<br>
+O. provides energy<br>
+R. sustaining life`,
+options:["POQR","QROP","ROQP","ORPQ"],
+answer:"POQR"
+},
+
+{
+text:`I heard the chef is going to work in new restaurant`,
+options:[
+"a,c,g,b,h,i,f,e,d,j",
+"a,b,d,c,e,f,h,g,i,j",
+"a,b,d,c,g,e,f,h,i,j",
+"a,g,b,c,i,d,e,f,h,j"
+],
+answer:"a,b,d,c,g,e,f,h,i,j"
+},
+
+{
+text:`O. went<br>
+P. yesterday<br>
+Q. we<br>
+R. to the<br>
+S. park`,
+options:["RQOSP","OPQRS","PSROQ","QORSP"],
+answer:"OPQRS"
+},
+
+{
+text:`A. needs to be<br>
+B. the shelf in<br>
+C. a piece of wood<br>
+D. the kitchen<br>
+E. need to buy<br>
+F. replaced`,
+options:["BEFCAD","ACDBFE","DEBACF","BDAFEC"],
+answer:"ACDBFE"
+},
+
+{
+text:`A. dream came true<br>
+B. fascinated by travel<br>
+C. dreamed since childhood<br>
+D. travelled abroad`,
+options:["DCBA","CBAD","ABCD","BADC"],
+answer:"CBAD"
+},
+
+{
+text:`A. Mobile phones popular<br>
+B. harms also<br>
+C. communication tool<br>
+D. affordable`,
+options:["ABCD","DACB","CABD","ACDB"],
+answer:"ACDB"
+},
+
+{
+text:`A. Smoking<br>
+B. youth stunts<br>
+C. body<br>
+D. brain`,
+options:["ABCD","CABD","DCBA","DBCA"],
+answer:"DBCA"
+},
+
+{
+text:`A. upper river<br>
+B. continuous rain<br>
+C. week there had been<br>
+D. during previous`,
+options:["DBAC","DCBA","ADCB","ABCD"],
+answer:"DBAC"
+},
+
+{
+text:`A. connect wire electricity flows<br>
+B. metal strips acid solution<br>
+C. made two strips<br>
+D. Volta discovered battery`,
+options:["CBDA","DCBA","BCDA","ACDB"],
+answer:"CBDA"
+},
+
+{
+text:`O: benefit from knowing<br>
+P: there are reasons<br>
+Q: why parents would<br>
+R: more about how<br>
+S: children behave`,
+options:["RQOPS","OPQSR","PQORS","PQROS"],
+answer:"PQROS"
+},
+
+{
+text:`Lakshman fell ___ fever`,
+options:["PQSR","PRQS","PQRS","RQSP"],
+answer:"PQRS"
+},
+
+{
+text:`A. Silky ice cream<br>
+B. firm and thick<br>
+C. unique taste`,
+options:["ABC","BAC","CBA","BCA"],
+answer:"BAC"
+},
+
+{
+text:`false news websites`,
+options:["aecbd","adcbe","adecb","aedcb"],
+answer:"aedcb"
+},
+
+{
+text:`my son camping`,
+options:["RQPS","SPRQ","PQRS","QRSP"],
+answer:"RQPS"
+},
+
+{
+text:`A. announcing goods<br>
+B. advertising evolved<br>
+C. awareness<br>
+D. brainwashing`,
+options:["BADC","ADBC","DABC","CABD"],
+answer:"CABD"
+},
+
+{
+text:`A. not sure<br>
+B. license<br>
+C. reaching safely<br>
+D. no experience`,
+options:["BCAD","BDCA","BDAC","CABD"],
+answer:"BDAC"
+},
+
+{
+text:`P. dreams escape<br>
+Q. reality suspended<br>
+R. into a world<br>
+O. possibilities`,
+options:["OPQR","PROQ","QORP","RPOQ"],
+answer:"RPOQ"
+},
+
+{
+text:`A: new facts<br>
+B: my opinion<br>
+C: discovered<br>
+D: unchanged<br>
+E: arguments`,
+options:["DACBE","CAEBD","BDAEC","EBDCA"],
+answer:"CAEBD"
+},
+
+{
+text:`A. sparrows declining<br>
+B. common birds<br>
+C. easy to overlook<br>
+D. found everywhere`,
+options:["DACB","BDCA","DABC","DBCA"],
+answer:"DABC"
+}
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion(){
+
+let q = questions[currentQuestion];
+
+// LEFT SIDE TEXT
+document.getElementById("questionText").innerHTML = `
+<h3>Question ${currentQuestion+1}</h3>
+<p>${q.text}</p>
+`;
+
+// RIGHT SIDE OPTIONS
+let html = `<div class="question">
+<b>Choose correct order:</b><br>`;
+
+q.options.forEach((opt,i)=>{
+html += `
+<div class="option">
+<input type="radio" name="option" value="${opt}"> ${opt}
+</div>`;
+});
+
+html += `<button onclick="nextQuestion()">Next</button>
+<div id="analysis"></div>
+</div>`;
+
+document.getElementById("quizArea").innerHTML = html;
+}
+
+function nextQuestion(){
+
+let selected = document.querySelector('input[name="option"]:checked');
+let analysis = document.getElementById("analysis");
+
+if(!selected){
+alert("Select answer first!");
+return;
+}
+
+if(selected.value == questions[currentQuestion].answer){
+score++;
+analysis.innerHTML="<span class='correct'>✔ Correct</span>";
+}else{
+analysis.innerHTML="<span class='wrong'>✘ Wrong</span><br>Correct: "+questions[currentQuestion].answer;
+}
+
+setTimeout(()=>{
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+loadQuestion();
+}else{
+document.getElementById("quizArea").innerHTML=
+"<div class='result'>Final Score: "+score+" / "+questions.length+"</div>";
+document.getElementById("questionText").innerHTML="<h2>Quiz Finished</h2>";
+}
+},1000);
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

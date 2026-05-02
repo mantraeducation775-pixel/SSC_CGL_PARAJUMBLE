@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SSC Parajumble Quiz</title>
+
+<style>
+body{margin:0;font-family:Arial;}
+.header{background:#2f3e75;color:white;padding:15px;font-size:18px;}
+
+.container{display:flex;height:90vh;}
+
+.leftPanel{
+width:50%;
+padding:20px;
+border-right:2px solid #ccc;
+overflow-y:auto;
+background:#f7f7f7;
+}
+
+.rightPanel{
+width:50%;
+padding:20px;
+overflow-y:auto;
+}
+
+.question{
+margin-bottom:25px;
+padding:15px;
+border:1px solid #ddd;
+border-radius:6px;
+background:white;
+}
+
+.option{margin:8px 0;}
+
+button{
+padding:10px 25px;
+background:#2f3e75;
+color:white;
+border:none;
+cursor:pointer;
+font-size:16px;
+}
+
+.correct{color:green;font-weight:bold;}
+.wrong{color:red;font-weight:bold;}
+
+.result{margin-top:20px;font-size:18px;font-weight:bold;}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+SSC Parajumble Practice (Q1-25)
+</div>
+
+<div class="container">
+
+<div class="leftPanel" id="questionText"></div>
+
+<div class="rightPanel" id="quizArea"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+text:`A. The two children were so like...<br>
+B. There was in the city of Rome a noble senator...<br>
+C. This Chremes happened to have also a son named Gisippus...<br>
+D. These two young gentlemen...`,
+options:["ADBC","BACD","BCAD","DBCA"],
+answer:"BCAD"
+},
+
+{
+text:`A. They also resolved to impose restrictions...<br>
+B. Saturday's announcement by the US, UK and European allies...<br>
+C. The immediate impact of these moves...<br>
+D. Western allies decided to block Russian banks from SWIFT`,
+options:["BDAC","BACD","ABCD","DBAC"],
+answer:"BDAC"
+},
+
+{
+text:`A. Schools are closed for Christmas break<br>
+B. Christmas and New Year are time to celebrate<br>
+C. Winter carnivals and bazaars bring warmth<br>
+D. Restrained celebrations due to pandemic`,
+options:["BADC","BACD","ABCD","BCDA"],
+answer:"BACD"
+},
+
+{
+text:`A. Finally, it is channel for all trade and ideas<br>
+B. It provides framework to economic development<br>
+C. Determines sites of cities<br>
+D. Road is fundamental institution`,
+options:["CABD","DCBA","BDAC","DBAC"],
+answer:"DBAC"
+},
+
+{
+text:`A. Expert mechanics worked for three hours<br>
+B. A small nut blocked the gear<br>
+C. Plane forced to crash land<br>
+D. They discovered cause`,
+options:["DBAC","BADC","ACBD","CADB"],
+answer:"CADB"
+},
+
+{
+text:`A. Worker believes boss is interested<br>
+B. More attention needed for contact<br>
+C. Contact between worker and boss is vital<br>
+D. Mutual confidence creates constructive conditions`,
+options:["CBDA","CADB","DBCA","DABC"],
+answer:"CBDA"
+},
+
+{
+text:`A. “How do you manage work?”<br>
+B. Man saw pile of books and pitied student<br>
+C. “I focus on one lesson at a time”<br>
+D. “I don’t think of all work”`,
+options:["ACDB","BADC","ACBD","BDAC"],
+answer:"BADC"
+},
+
+{
+text:`A. Superpowers lack resources<br>
+B. Human capital makes difference<br>
+C. New superpowers prove this<br>
+D. Yet they achieved affluence`,
+options:["BCDA","ADBC","ACDB","BCAD"],
+answer:"BCDA"
+},
+
+{
+text:`A. Olive tree branches broke<br>
+B. Snow settled on olive tree<br>
+C. Snow fell through fig tree<br>
+D. Olive ridiculed fig tree`,
+options:["DBAC","ABCD","ACBD","DACB"],
+answer:"DBAC"
+},
+
+{
+text:`A. Dog dropped meat and lost all<br>
+B. Saw reflection in water<br>
+C. Thought another dog had meat<br>
+D. Dog stole meat`,
+options:["DACB","BDCA","ACDB","DBCA"],
+answer:"DACB"
+},
+
+{
+text:`A. Neuron theory explanation<br>
+B. Observation by Cajal<br>
+C. Theory later refined<br>
+D. Communication between cells`,
+options:["BCDA","ADCB","BADC","CDAB"],
+answer:"BCDA"
+},
+
+{
+text:`A. Printed text understanding<br>
+B. Comprehension definition<br>
+C. Listening comprehension<br>
+D. Active reading`,
+options:["BDCA","BADC","DACB","ADBC"],
+answer:"BADC"
+},
+
+{
+text:`A. Cheetahs known for speed<br>
+B. Face features<br>
+C. Body spots<br>
+D. Body structure`,
+options:["BADC","ABDC","DABC","CADB"],
+answer:"ABDC"
+},
+
+{
+text:`A. Earth tilt effect<br>
+B. No solstices/equinoxes<br>
+C. Seasons due to tilt<br>
+D. No seasons if no tilt`,
+options:["CBDA","ABCD","ACBD","CADB"],
+answer:"CBDA"
+},
+
+{
+text:`A. Follow ideals question<br>
+B. People believe in God<br>
+C. Fail to implement ideas<br>
+D. Everyone believes in Him`,
+options:["BADC","ABCD","ACDB","BDCA"],
+answer:"BADC"
+},
+
+{
+text:`A. He saw problems as God’s trust<br>
+B. Businessman remained cheerful<br>
+C. Trusted for dangerous missions<br>
+D. Faced losses but calm`,
+options:["BACD","BCDA","BDAC","BCAD"],
+answer:"BCDA"
+},
+
+{
+text:`A. One degree regular mode<br>
+B. UGC approved dual degrees<br>
+C. Committee formed<br>
+D. Students can pursue two degrees`,
+options:["DBAC","BCDA","ABDC","CBAD"],
+answer:"ABDC"
+},
+
+{
+text:`A. Wasserkopf asks refund<br>
+B. Play about student<br>
+C. Teacher asks calculation<br>
+D. Says he learnt nothing`,
+options:["ADCB","BCAD","CBAD","BADC"],
+answer:"BCAD"
+},
+
+{
+text:`A. Zip got jammed<br>
+B. Flying to England<br>
+C. Remembered card in bag<br>
+D. Remembered membership`,
+options:["DBAC","BACD","ABDC","BDCA"],
+answer:"BDCA"
+},
+
+{
+text:`A. Smoke from ceiling<br>
+B. Ran outside<br>
+C. Smoke filled room<br>
+D. Called fire department<br>
+E. Roof in flames<br>
+F. Mother ran back`,
+options:["ACBEDF","ABCDEF","ADEBCF","AEDCBF"],
+answer:"ACBEDF"
+},
+
+{
+text:`A. Camp at 15000 feet<br>
+B. Started climbing<br>
+C. Reached 20000 feet<br>
+D. Stayed for a week`,
+options:["CADB","ADBC","ABDC","CDAB"],
+answer:"ABDC"
+},
+
+{
+text:`A. Lake formed<br>
+B. Woke and saw view<br>
+C. Thought rain filling dam<br>
+D. Rain all night`,
+options:["DBAC","CBAD","DCBA","CDBA"],
+answer:"DCBA"
+},
+
+{
+text:`A. Woman pale<br>
+B. Felt sorry<br>
+C. Gave ring<br>
+D. Ran away`,
+options:["CADB","CDAB","ABCD","ADBC"],
+answer:"ADBC"
+},
+
+{
+text:`A. Vitamins combination<br>
+B. Vitamin C role<br>
+C. Supports immunity<br>
+D. Low vitamin C risk`,
+options:["ADCB","DCBA","BCDA","BADC"],
+answer:"BADC"
+},
+
+{
+text:`A. I pointed them out<br>
+B. Woman looked familiar<br>
+C. Lady Edgware sat nearby<br>
+D. Another couple joined`,
+options:["CADB","ABCD","BCAD","CDBA"],
+answer:"CADB"
+},
+{
+text:`A. That is why, when a person shows off we say, ‘as vain as a peacock’<br>
+B. It gives us the impression of being a very proud bird<br>
+C. But the fact is that the peacock is not vain, it displays its plumage to attract the peahen<br>
+D. When the peacock dances, it spreads its feathers`,
+options:["DBAC","DACB","BCDA","CABD"],
+answer:"DBAC"
+},
+
+{
+text:`A. “Today, respect is shown in different ways,” she said<br>
+B. Vidya Subramaniam occupies a small but privileged place<br>
+C. Back in the day, respect meant not sitting on same level as gurus<br>
+D. For instance, she spoke of how the idea of respect has changed`,
+options:["BCAD","DBAC","BDCA","DCAB"],
+answer:"BCAD"
+},
+
+{
+text:`A. It was known as Lolark Ghat earlier and renamed<br>
+B. In 1941, industrialist B.D. Birla renovated the ghat<br>
+C. Among the seven ghats, Tulsi Ghat is most special<br>
+D. The city of Kashi is where Tulsidas lived`,
+options:["CDBA","DCAB","BDCA","ABDC"],
+answer:"DCAB"
+},
+
+{
+text:`A. Saranda forests are a huge catchment for rivers<br>
+B. If opened for mining, rivers will dry up<br>
+C. Jharkhand faces water scarcity every summer<br>
+D. These forests are largest Sal forests and mining should not be allowed`,
+options:["BADC","ACDB","CBAD","CADB"],
+answer:"CADB"
+},
+
+{
+text:`A. He would be accompanied by torchbearers<br>
+B. When dawn broke the Emperor would pray and return<br>
+C. They would head towards river Jamuna<br>
+D. During winter Bahadur Shah Jafar set off at 3 a.m.`,
+options:["DCBA","CBAD","BACD","DACB"],
+answer:"DACB"
+},
+
+{
+text:`A. Upon returning, he lived with his large family<br>
+B. Vaikom Muhammad Basheer was a Malayalam writer<br>
+C. The household was noisy and chaotic<br>
+D. Animals also treated the house as their own`,
+options:["BCAD","BCDA","BADC","BDCA"],
+answer:"BCAD"
+},
+
+{
+text:`A. Many gadgets are operated by remote control<br>
+B. This produces an infra-red beam<br>
+C. When a button is pressed, chip sets electromagnetic vibration<br>
+D. The beam carries coded signal`,
+options:["ADCB","ACDB","ACBD","BACD"],
+answer:"ACBD"
+}
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion(){
+
+let q = questions[currentQuestion];
+
+// LEFT SIDE TEXT
+document.getElementById("questionText").innerHTML = `
+<h3>Question ${currentQuestion+1}</h3>
+<p>${q.text}</p>
+`;
+
+// RIGHT SIDE OPTIONS
+let html = `<div class="question">
+<b>Choose correct order:</b><br>`;
+
+q.options.forEach((opt,i)=>{
+html += `
+<div class="option">
+<input type="radio" name="option" value="${opt}"> ${opt}
+</div>`;
+});
+
+html += `<button onclick="nextQuestion()">Next</button>
+<div id="analysis"></div>
+</div>`;
+
+document.getElementById("quizArea").innerHTML = html;
+}
+
+function nextQuestion(){
+
+let selected = document.querySelector('input[name="option"]:checked');
+let analysis = document.getElementById("analysis");
+
+if(!selected){
+alert("Select answer first!");
+return;
+}
+
+if(selected.value == questions[currentQuestion].answer){
+score++;
+analysis.innerHTML="<span class='correct'>✔ Correct</span>";
+}else{
+analysis.innerHTML="<span class='wrong'>✘ Wrong</span><br>Correct: "+questions[currentQuestion].answer;
+}
+
+setTimeout(()=>{
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+loadQuestion();
+}else{
+document.getElementById("quizArea").innerHTML=
+"<div class='result'>Final Score: "+score+" / "+questions.length+"</div>";
+document.getElementById("questionText").innerHTML="<h2>Quiz Finished</h2>";
+}
+},1000);
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

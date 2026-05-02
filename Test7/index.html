@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SSC Parajumble Quiz</title>
+
+<style>
+body{margin:0;font-family:Arial;}
+.header{background:#2f3e75;color:white;padding:15px;font-size:18px;}
+
+.container{display:flex;height:90vh;}
+
+.leftPanel{
+width:50%;
+padding:20px;
+border-right:2px solid #ccc;
+overflow-y:auto;
+background:#f7f7f7;
+}
+
+.rightPanel{
+width:50%;
+padding:20px;
+overflow-y:auto;
+}
+
+.question{
+margin-bottom:25px;
+padding:15px;
+border:1px solid #ddd;
+border-radius:6px;
+background:white;
+}
+
+.option{margin:8px 0;}
+
+button{
+padding:10px 25px;
+background:#2f3e75;
+color:white;
+border:none;
+cursor:pointer;
+font-size:16px;
+}
+
+.correct{color:green;font-weight:bold;}
+.wrong{color:red;font-weight:bold;}
+
+.result{margin-top:20px;font-size:18px;font-weight:bold;}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+SSC Parajumble Practice (Q1-25)
+</div>
+
+<div class="container">
+
+<div class="leftPanel" id="questionText"></div>
+
+<div class="rightPanel" id="quizArea"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+text:`A. Ram had lost, we would have to<br>
+B. ending. Now, according to the wager<br>
+C. discovered our whereabouts, we would have to endure another ten years in exile<br>
+D. spend a year in hiding. If during this year Mohan`,
+options:["ACBD","BADC","CDAB","BDCA"],
+answer:"BDCA"
+},
+
+{
+text:`P. collaborators from Bristol, Cambridge and Germany<br>
+Q. by scientists at the University of Bath and including<br>
+R. used fossils and analysed genetic differences between<br>
+S. modern snakes to reconstruct snake evolution`,
+options:["QPRS","PRQS","SPQR","QSRP"],
+answer:"QPRS"
+},
+
+{
+text:`P. upon the impacts of county lines drug-running networks<br>
+Q. 80th birthday in February next year, Hill's<br>
+R. relevance and urgency this time focusing<br>
+S. writing has lost none of its immediate`,
+options:["QSRP","SQRP","RPQS","PQSR"],
+answer:"SQRP"
+},
+
+{
+text:`P. beneficial to aquatic life, since these tiny<br>
+Q. nutrient conditions are optimal, and they can be<br>
+R. occur naturally when temperature, water, and<br>
+S. organisms form the base of the food chain`,
+options:["RQPS","PRSQ","QPRS","RQSP"],
+answer:"RQPS"
+},
+
+{
+text:`P. application, which can also be used to log complaints about<br>
+Q. littering or caused by the animals, according to officials<br>
+R. registered with the local authority through a mobile phone<br>
+S. the residents of Noida can now get their pets like dogs or cats`,
+options:["QRPS","SRPQ","PRQS","RQPS"],
+answer:"SRPQ"
+},
+
+{
+text:`Party conversation arrangement`,
+options:["P,R","R,Q","Q,S","S,P"],
+answer:"S,P"
+},
+
+{
+text:`A. Healthy, strong trees act as carbon sinks<br>
+B. Trees help to clean the air we breathe<br>
+C. Increasing levels of carbon dioxide caused by deforestation<br>
+D. In urban environments, trees absorb pollutant gases`,
+options:["BDCA","DBAC","CDAB","ABCD"],
+answer:"BDCA"
+},
+
+{
+text:`A. Fort Hare was more than that<br>
+B. Until 1960, the University College of Fort Hare<br>
+C. For young black South Africans like myself<br>
+D. The regent was anxious for me to attend Fort Hare`,
+options:["BACD","BCAD","CABD","BDAC"],
+answer:"BDAC"
+},
+
+{
+text:`A. SDGs adopted in 2015<br>
+B. SDGs cannot be achieved without child rights<br>
+C. Also known as Global Goals<br>
+D. Children around the globe are standing up`,
+options:["ABDC","ADCB","ACBD","ADBC"],
+answer:"ADBC"
+},
+
+{
+text:`A. but also an elder statesman and national leader<br>
+B. we have not only a crusader against the caste system<br>
+C. a valiant fighter for the cause of the downtrodden<br>
+D. whose contribution in the form of the Constitution`,
+options:["DABC","CABD","BACD","ABCD"],
+answer:"BACD"
+},
+
+{
+text:`A. problems include difficulty in implementing decisions<br>
+B. almost all countries face population problems<br>
+C. most crucial aspect is population pressure<br>
+D. population explosion is an important issue`,
+options:["CDAB","DBCA","DBAC","ABCD"],
+answer:"DBCA"
+},
+
+{
+text:`A great transition marked the 20th century for mankind`,
+options:[
+"A great transition marked the 20th century for mankind.",
+"The 20th century marked a great transition for mankind.",
+"A great transition for mankind marked the 20th century.",
+"For mankind, a great transition marked the 20th century."
+],
+answer:"The 20th century marked a great transition for mankind."
+},
+
+{
+text:`A. regional languages in India<br>
+B. India exposure to English<br>
+C. historical background<br>
+D. English language since 1600s`,
+options:["ABCD","ADCB","DBCA","DCAB"],
+answer:"DCAB"
+},
+
+{
+text:`A. competition may become toxic<br>
+B. competition definition<br>
+C. competition enables growth<br>
+D. essence of competition`,
+options:["CABD","BDCA","DCAB","ADBC"],
+answer:"BDCA"
+},
+
+{
+text:`A. omnivores get energy<br>
+B. animals categorised as omnivores<br>
+C. omnivore definition<br>
+D. integrate algae fungus bacteria`,
+options:["CABD","ACDB","CADB","DCBA"],
+answer:"CADB"
+},
+
+{
+text:`A. recycling centre operates 24 hours<br>
+B. trip to recycling centre useful<br>
+C. surprising only 50% waste collected<br>
+D. aim to find recycling systems`,
+options:["BCAD","ACDB","BDAC","ABCD"],
+answer:"BDAC"
+},
+
+{
+text:`A. Miss Tredgold knocked door<br>
+B. door opened to reveal man<br>
+C. Florentyna stood silent<br>
+D. they came to red door`,
+options:["DACB","ADBC","CDAB","DBCA"],
+answer:"DACB"
+},
+
+{
+text:`A. allergy definition<br>
+B. antibodies attach to cells<br>
+C. one-third affected<br>
+D. immune system makes antibodies`,
+options:["DCAB","CBDA","CADB","ACBD"],
+answer:"ACBD"
+},
+
+{
+text:`A. Daphne scolds children<br>
+B. children annoying each other<br>
+C. family mealtimes tense<br>
+D. rude about food`,
+options:["CDAB","CBDA","BCAD","BACD"],
+answer:"CBDA"
+},
+
+{
+text:`A. tiny room basement<br>
+B. boots in neighbourhood<br>
+C. cobbler Martin Avdeitch<br>
+D. see feet through window`,
+options:["CADB","CBDA","CDBA","CABD"],
+answer:"CADB"
+},
+
+{
+text:`A. hacking common method<br>
+B. cybercrime defined<br>
+C. attackers use programs<br>
+D. malware exploits flaws`,
+options:["BCDA","BDAC","CDBA","BACD"],
+answer:"BCDA"
+},
+
+{
+text:`A. precise details needed<br>
+B. narrative essay structure<br>
+C. express emotions and point<br>
+D. narrative essay definition`,
+options:["DBAC","BCAD","CDBA","DABC"],
+answer:"DBAC"
+},
+
+{
+text:`A. Road humble function<br>
+B. Road fundamental institution<br>
+C. Road controls development<br>
+D. Road effects appear everywhere`,
+options:["BDCA","DBAC","CDAB","ABCD"],
+answer:"BDCA"
+},
+
+{
+text:`A. story about great-grandmother<br>
+B. Alice reaction<br>
+C. children love stories<br>
+D. story carved in wood`,
+options:["CDBA","CADB","DBCA","ADCB"],
+answer:"CADB"
+},
+
+{
+text:`A. Holi festival of colors<br>
+B. next day play with colors<br>
+C. Holika Dahan first day<br>
+D. festival of unity`,
+options:["ADCB","ABCD","DCBA","ADBC"],
+answer:"ADBC"
+}
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion(){
+
+let q = questions[currentQuestion];
+
+// LEFT SIDE TEXT
+document.getElementById("questionText").innerHTML = `
+<h3>Question ${currentQuestion+1}</h3>
+<p>${q.text}</p>
+`;
+
+// RIGHT SIDE OPTIONS
+let html = `<div class="question">
+<b>Choose correct order:</b><br>`;
+
+q.options.forEach((opt,i)=>{
+html += `
+<div class="option">
+<input type="radio" name="option" value="${opt}"> ${opt}
+</div>`;
+});
+
+html += `<button onclick="nextQuestion()">Next</button>
+<div id="analysis"></div>
+</div>`;
+
+document.getElementById("quizArea").innerHTML = html;
+}
+
+function nextQuestion(){
+
+let selected = document.querySelector('input[name="option"]:checked');
+let analysis = document.getElementById("analysis");
+
+if(!selected){
+alert("Select answer first!");
+return;
+}
+
+if(selected.value == questions[currentQuestion].answer){
+score++;
+analysis.innerHTML="<span class='correct'>✔ Correct</span>";
+}else{
+analysis.innerHTML="<span class='wrong'>✘ Wrong</span><br>Correct: "+questions[currentQuestion].answer;
+}
+
+setTimeout(()=>{
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+loadQuestion();
+}else{
+document.getElementById("quizArea").innerHTML=
+"<div class='result'>Final Score: "+score+" / "+questions.length+"</div>";
+document.getElementById("questionText").innerHTML="<h2>Quiz Finished</h2>";
+}
+},1000);
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

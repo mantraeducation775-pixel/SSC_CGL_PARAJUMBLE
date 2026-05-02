@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SSC Parajumble Quiz</title>
+
+<style>
+body{margin:0;font-family:Arial;}
+.header{background:#2f3e75;color:white;padding:15px;font-size:18px;}
+
+.container{display:flex;height:90vh;}
+
+.leftPanel{
+width:50%;
+padding:20px;
+border-right:2px solid #ccc;
+overflow-y:auto;
+background:#f7f7f7;
+}
+
+.rightPanel{
+width:50%;
+padding:20px;
+overflow-y:auto;
+}
+
+.question{
+margin-bottom:25px;
+padding:15px;
+border:1px solid #ddd;
+border-radius:6px;
+background:white;
+}
+
+.option{margin:8px 0;}
+
+button{
+padding:10px 25px;
+background:#2f3e75;
+color:white;
+border:none;
+cursor:pointer;
+font-size:16px;
+}
+
+.correct{color:green;font-weight:bold;}
+.wrong{color:red;font-weight:bold;}
+
+.result{margin-top:20px;font-size:18px;font-weight:bold;}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+SSC Parajumble Practice (Q1-25)
+</div>
+
+<div class="container">
+
+<div class="leftPanel" id="questionText"></div>
+
+<div class="rightPanel" id="quizArea"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+text:`A. occult & satanic<br>B. Romanticism<br>C. shaping fabrics<br>D. feverish dreams`,
+options:["ABDC","ABCD","CBAD","BADC"],
+answer:"BADC"
+},
+
+{
+text:`A. between countries<br>B. will count<br>C. incident<br>D. against peace`,
+options:["CDBA","CDAB","CBAD","CABD"],
+answer:"CDAB"
+},
+
+{
+text:`A. brave man<br>B. money object<br>C. intellectual<br>D. impossible`,
+options:["ABCD","DCAB","CDAB","CABD"],
+answer:"DCAB"
+},
+
+{
+text:`A. carbon tax<br>B. policy aim<br>C. supporters<br>D. opposition`,
+options:["BADC","BCAD","DABC","DACB"],
+answer:"BCAD"
+},
+
+{
+text:`A. deal with<br>B. traffic<br>C. way to work<br>D. Nishit thinks<br>E. surely`,
+options:["ADBCE","CDBAE","DBEAC","EBADC"],
+answer:"CDBAE"
+},
+
+{
+text:`A. 6.5 million died<br>B. final chapter<br>C. vaccine hope<br>D. started writing`,
+options:["BADC","DBAC","ADBC","CDBA"],
+answer:"DBAC"
+},
+
+{
+text:`A. family exposed<br>B. waste resources<br>C. capricious minds<br>D. society vitality`,
+options:["ACDB","BADC","DACB","BACD"],
+answer:"ACDB"
+},
+
+{
+text:`A. human life<br>B. happiness depends<br>C. unimportant<br>D. manner`,
+options:["ACBD","ABDC","ABCD","ADCB"],
+answer:"ACBD"
+},
+
+{
+text:`A. nation flourished<br>B. neglect truth<br>C. challenges remain<br>D. reasons`,
+options:["ACBD","DABC","ACDB","DACB"],
+answer:"ACBD"
+},
+
+{
+text:`A. people huddled<br>B. storm cloud<br>C. festival full<br>D. organisers<br>E. crowds`,
+options:["CEBDA","ECBDA","DCEBA","ECDAB"],
+answer:"CEBDA"
+},
+
+{
+text:`A. major blow<br>B. last two years<br>C. lower-income<br>D. world economy<br>E. hit hard`,
+options:["BCADE","EBCAD","BADCE","ADBEC"],
+answer:"BCADE"
+},
+
+{
+text:`A. fan on<br>B. noise covered<br>C. he slept<br>D. heat<br>E. baby crying`,
+options:["BADCE","DBEAC","CADBE","BDEAC"],
+answer:"CADBE"
+},
+
+{
+text:`A. one method<br>B. one kind man<br>C. variety<br>D. excellence`,
+options:["ACBD","ABDC","ACDB","ABCD"],
+answer:"ACDB"
+},
+
+{
+text:`It is... A. improve<br>B. not least talented<br>C. dialogue skills<br>D. most talented`,
+options:["DACB","BADC","CDBA","ABDC"],
+answer:"DACB"
+},
+
+{
+text:`A. said<br>B. hear news<br>C. sorry<br>D. Catherine David`,
+options:["CDBA","DACB","BDCA","ACDB"],
+answer:"BDCA"
+},
+
+{
+text:`A. disrupted<br>B. global systems<br>C. health services<br>D. overwhelmed<br>E. diseases`,
+options:["BECDA","EADCB","BDCAE","DEABC"],
+answer:"BDCAE"
+},
+
+{
+text:`P. design ads<br>Q. target consumers<br>R. stimulate buy<br>S. children youth`,
+options:["QRSP","RPQS","PRQS","QSPR"],
+answer:"QSPR"
+},
+
+{
+text:`P. terrain<br>Q. route Badrinath<br>R. arduous<br>S. scenic`,
+options:["QRPS","QSPR","PRSQ","PQRS"],
+answer:"QSPR"
+},
+
+{
+text:`A. conquest<br>B. feudalism<br>C. difference<br>D. lord vassal`,
+options:["BDAC","CBDA","BADC","CBAD"],
+answer:"CBDA"
+},
+
+{
+text:`A. what to say<br>B. darkness<br>C. don't know<br>D. light gone`,
+options:["BCAD","DBCA","ABCD","CABD"],
+answer:"DBCA"
+},
+
+{
+text:`A. lion attack<br>B. enemy panic<br>C. hallucination<br>D. counterattack`,
+options:["CDAB","DACB","ACBD","ABCD"],
+answer:"DACB"
+},
+
+{
+text:`P. challenges<br>Q. report discusses<br>R. renewable energy<br>S. implementation`,
+options:["QSRP","QRPS","RQPS","PQRS"],
+answer:"QRPS"
+},
+
+{
+text:`A. experiences<br>B. dream travel<br>C. met people<br>D. backpacking`,
+options:["BACD","CBAD","DBCA","BDCA"],
+answer:"BDCA"
+},
+
+{
+text:`A. simplify taxes<br>B. flat rate<br>C. five rates<br>D. narrowing<br>E. Forbes`,
+options:["EBDCA","ECDAB","EDACB","EADCB"],
+answer:"EDACB"
+},
+
+{
+text:`A. e-waste<br>B. purchase issue<br>C. awareness<br>D. recycling`,
+options:["DBAC","ABCD","DABC","ADBC"],
+answer:"ABCD"
+}
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion(){
+
+let q = questions[currentQuestion];
+
+// LEFT SIDE TEXT
+document.getElementById("questionText").innerHTML = `
+<h3>Question ${currentQuestion+1}</h3>
+<p>${q.text}</p>
+`;
+
+// RIGHT SIDE OPTIONS
+let html = `<div class="question">
+<b>Choose correct order:</b><br>`;
+
+q.options.forEach((opt,i)=>{
+html += `
+<div class="option">
+<input type="radio" name="option" value="${opt}"> ${opt}
+</div>`;
+});
+
+html += `<button onclick="nextQuestion()">Next</button>
+<div id="analysis"></div>
+</div>`;
+
+document.getElementById("quizArea").innerHTML = html;
+}
+
+function nextQuestion(){
+
+let selected = document.querySelector('input[name="option"]:checked');
+let analysis = document.getElementById("analysis");
+
+if(!selected){
+alert("Select answer first!");
+return;
+}
+
+if(selected.value == questions[currentQuestion].answer){
+score++;
+analysis.innerHTML="<span class='correct'>✔ Correct</span>";
+}else{
+analysis.innerHTML="<span class='wrong'>✘ Wrong</span><br>Correct: "+questions[currentQuestion].answer;
+}
+
+setTimeout(()=>{
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+loadQuestion();
+}else{
+document.getElementById("quizArea").innerHTML=
+"<div class='result'>Final Score: "+score+" / "+questions.length+"</div>";
+document.getElementById("questionText").innerHTML="<h2>Quiz Finished</h2>";
+}
+},1000);
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

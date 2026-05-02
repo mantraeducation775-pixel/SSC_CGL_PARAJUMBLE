@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SSC Parajumble Quiz</title>
+
+<style>
+body{margin:0;font-family:Arial;}
+.header{background:#2f3e75;color:white;padding:15px;font-size:18px;}
+
+.container{display:flex;height:90vh;}
+
+.leftPanel{
+width:50%;
+padding:20px;
+border-right:2px solid #ccc;
+overflow-y:auto;
+background:#f7f7f7;
+}
+
+.rightPanel{
+width:50%;
+padding:20px;
+overflow-y:auto;
+}
+
+.question{
+margin-bottom:25px;
+padding:15px;
+border:1px solid #ddd;
+border-radius:6px;
+background:white;
+}
+
+.option{margin:8px 0;}
+
+button{
+padding:10px 25px;
+background:#2f3e75;
+color:white;
+border:none;
+cursor:pointer;
+font-size:16px;
+}
+
+.correct{color:green;font-weight:bold;}
+.wrong{color:red;font-weight:bold;}
+
+.result{margin-top:20px;font-size:18px;font-weight:bold;}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+SSC Parajumble Practice (Q1-25)
+</div>
+
+<div class="container">
+
+<div class="leftPanel" id="questionText"></div>
+
+<div class="rightPanel" id="quizArea"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+text:`Though Sheela loves watching horror movies...`,
+options:[
+"she planned... / so she rented... / enjoyed it / so much so that",
+"and enjoyed it / so much so that / so she rented / she planned",
+"so she rented / enjoyed it / so much so that / she planned",
+"so much so that / enjoyed it / she planned / so she rented"
+],
+answer:"so she rented / enjoyed it / so much so that / she planned"
+},
+
+{
+text:`A. a lot<br>B. my daily routine<br>C. i have missed<br>D. since retirement<br>E. workplace`,
+options:["CBEAD","BACED","BEADC","BADEC"],
+answer:"CBEAD"
+},
+
+{
+text:`A. plants and animals<br>B. Brahma is creator<br>C. He has made<br>D. in mythology`,
+options:["DACB","DBCA","DCBA","CABD"],
+answer:"DACB"
+},
+
+{
+text:`P. society benefits<br>Q. enriching culture<br>O. fostering understanding<br>R. perspectives`,
+options:["QPRO","POQR","RPOQ","ROQP"],
+answer:"POQR"
+},
+
+{
+text:`O. attitude is<br>P. tendency<br>Q. behaviour<br>R. implies<br>S. postulate`,
+options:["SQPRO","OSRQP","OPQRS","OPSRQ"],
+answer:"OSRQP"
+},
+
+{
+text:`A. produce fuel<br>B. 100 oil fields<br>C. Saudi economy petroleum<br>D. Ghawar field`,
+options:["DCAB","ABCD","CBAD","BACD"],
+answer:"CBAD"
+},
+
+{
+text:`P. gap created<br>Q. stress laid<br>R. teachers students<br>S. online education`,
+options:["SRPQ","RQPS","SQRP","PSQR"],
+answer:"SQRP"
+},
+
+{
+text:`O. want<br>P. movie tonight<br>Q. do you<br>R. to watch<br>S. the`,
+options:["RSPQO","QORSP","OSQPR","OSPQR"],
+answer:"QORSP"
+},
+
+{
+text:`P. always favours<br>Q. only the<br>R. fortune<br>S. bold`,
+options:["SQPR","RPQS","SRQP","PQRS"],
+answer:"SRQP"
+},
+
+{
+text:`A. only themselves<br>B. full of<br>C. people who live<br>D. world`,
+options:["BCAD","ABCD","DBAC","DBCA"],
+answer:"DBAC"
+},
+
+{
+text:`P. unlock potential<br>Q. empowers individuals<br>O. shape future<br>R. power of education`,
+options:["QROP","OPRQ","RQPO","RPOQ"],
+answer:"RQPO"
+},
+
+{
+text:`P. her face<br>Q. I have<br>R. for a year<br>S. not seen`,
+options:["PQRS","PSQR","SPQR","QSPR"],
+answer:"QSPR"
+},
+
+{
+text:`A. door ajar<br>B. taxi stopped<br>C. ran upstairs<br>D. pushed open`,
+options:["BACD","ABCD","BCAD","DCBA"],
+answer:"BACD"
+},
+
+{
+text:`a. regulates body<br>b. needs practice<br>c. benefits lifetime<br>d. regulates relation`,
+options:["dabc","cbda","bacd","abcd"],
+answer:"dabc"
+},
+
+{
+text:`A. happiness poor<br>B. providing help<br>C. festivals celebrate<br>D. family presence`,
+options:["ACBD","CBAD","CABD","CDAB"],
+answer:"CABD"
+},
+
+{
+text:`A. searching<br>B. couldn’t find<br>C. around house<br>D. placed on head<br>E. spectacles`,
+options:["BADEC","BEDAC","CABED","ADBEC"],
+answer:"BADEC"
+},
+
+{
+text:`P. achieve success<br>Q. when you<br>R. polite<br>S. stay humble`,
+options:["PRQS","SRQP","RQPS","PQRS"],
+answer:"SRQP"
+},
+
+{
+text:`P. for a<br>Q. exercise daily<br>R. one must<br>S. good body`,
+options:["PRQS","PRSQ","RQPS","PQRS"],
+answer:"PRSQ"
+},
+
+{
+text:`a. Industrial Revolution<br>b. continued till 19th<br>c. significant period<br>d. started 18th`,
+options:["dcba","acdb","abcd","cadb"],
+answer:"acdb"
+},
+
+{
+text:`P. hard work<br>Q. no matter<br>O. lead success<br>R. journey difficult`,
+options:["POQR","ORQP","RPQO","RPOQ"],
+answer:"RPOQ"
+},
+
+{
+text:`A. summative assessment<br>B. interaction encouraged<br>C. CBSE exams<br>D. formative assessment`,
+options:["BCAD","DACB","ABCD","CDAB"],
+answer:"CDAB"
+},
+
+{
+text:`O: Soviet army<br>P: fascist forces<br>Q: east Europe<br>R: USSR control<br>S: after war`,
+options:["SROPQ","POQSR","POSQR","SQOPR"],
+answer:"SROPQ"
+},
+
+{
+text:`A. biggest telescope<br>B. called Arecibo<br>C. built 40 years ago<br>D. 300 metres`,
+options:["ABDC","CBDA","DCAB","DCBA"],
+answer:"ABDC"
+},
+
+{
+text:`A. remembered girl<br>B. not seen 13 years<br>C. went to meet<br>D. frozen lady`,
+options:["DCBA","CBAD","DBAC","ABCD"],
+answer:"CBAD"
+},
+
+{
+text:`P. once said<br>Q. wise man<br>R. action speaks<br>S. louder than words`,
+options:["QSRP","QPRS","PQRS","SQPR"],
+answer:"QPRS"
+}
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion(){
+
+let q = questions[currentQuestion];
+
+// LEFT SIDE TEXT
+document.getElementById("questionText").innerHTML = `
+<h3>Question ${currentQuestion+1}</h3>
+<p>${q.text}</p>
+`;
+
+// RIGHT SIDE OPTIONS
+let html = `<div class="question">
+<b>Choose correct order:</b><br>`;
+
+q.options.forEach((opt,i)=>{
+html += `
+<div class="option">
+<input type="radio" name="option" value="${opt}"> ${opt}
+</div>`;
+});
+
+html += `<button onclick="nextQuestion()">Next</button>
+<div id="analysis"></div>
+</div>`;
+
+document.getElementById("quizArea").innerHTML = html;
+}
+
+function nextQuestion(){
+
+let selected = document.querySelector('input[name="option"]:checked');
+let analysis = document.getElementById("analysis");
+
+if(!selected){
+alert("Select answer first!");
+return;
+}
+
+if(selected.value == questions[currentQuestion].answer){
+score++;
+analysis.innerHTML="<span class='correct'>✔ Correct</span>";
+}else{
+analysis.innerHTML="<span class='wrong'>✘ Wrong</span><br>Correct: "+questions[currentQuestion].answer;
+}
+
+setTimeout(()=>{
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+loadQuestion();
+}else{
+document.getElementById("quizArea").innerHTML=
+"<div class='result'>Final Score: "+score+" / "+questions.length+"</div>";
+document.getElementById("questionText").innerHTML="<h2>Quiz Finished</h2>";
+}
+},1000);
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

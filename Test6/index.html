@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SSC Parajumble Quiz</title>
+
+<style>
+body{margin:0;font-family:Arial;}
+.header{background:#2f3e75;color:white;padding:15px;font-size:18px;}
+
+.container{display:flex;height:90vh;}
+
+.leftPanel{
+width:50%;
+padding:20px;
+border-right:2px solid #ccc;
+overflow-y:auto;
+background:#f7f7f7;
+}
+
+.rightPanel{
+width:50%;
+padding:20px;
+overflow-y:auto;
+}
+
+.question{
+margin-bottom:25px;
+padding:15px;
+border:1px solid #ddd;
+border-radius:6px;
+background:white;
+}
+
+.option{margin:8px 0;}
+
+button{
+padding:10px 25px;
+background:#2f3e75;
+color:white;
+border:none;
+cursor:pointer;
+font-size:16px;
+}
+
+.correct{color:green;font-weight:bold;}
+.wrong{color:red;font-weight:bold;}
+
+.result{margin-top:20px;font-size:18px;font-weight:bold;}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+SSC Parajumble Practice (Q1-25)
+</div>
+
+<div class="container">
+
+<div class="leftPanel" id="questionText"></div>
+
+<div class="rightPanel" id="quizArea"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+text:`P. hunger unrest<br>Q. causes famine<br>R. drought floods<br>S. shortage food`,
+options:["RQSP","RSQP","QRSP","QPSR"],
+answer:"RQSP"
+},
+
+{
+text:`A. fool jester<br>B. allegorical satires<br>C. popular Europe<br>D. vices society`,
+options:["BCAD","DABC","CABD","ACDB"],
+answer:"BCAD"
+},
+
+{
+text:`A. gentleman game<br>B. shares titbit<br>C. asks grandchildren<br>D. picks names`,
+options:["ABCD","ACBD","BACD","ADCB"],
+answer:"ADCB"
+},
+
+{
+text:`P. allows out<br>Q. enlightening<br>R. blind persons<br>S. eye donation`,
+options:["SQPR","SRQP","SPQR","SQRP"],
+answer:"SQPR"
+},
+
+{
+text:`A. repeated experiment<br>B. visited foundry<br>C. cauldrons prepared<br>D. weigh iron`,
+options:["BDAC","ABDC","BCAD","CABD"],
+answer:"BDAC"
+},
+
+{
+text:`Newspaper paragraph`,
+options:["QSRP","RPSQ","SRPQ","PQRS"],
+answer:"QSRP"
+},
+
+{
+text:`A. outcome favourable<br>B. countries growth<br>C. substantial aid<br>D. development character`,
+options:["BDAC","ABDC","DABC","DBCA"],
+answer:"BDAC"
+},
+
+{
+text:`A. aunt uncle<br>B. strange child<br>C. parents vanished<br>D. travels world`,
+options:["DABC","BDAC","BACD","BCDA"],
+answer:"BCDA"
+},
+
+{
+text:`A. problems India<br>B. unity diversity<br>C. India success<br>D. small countries`,
+options:["DBAC","CADB","CBDA","BDAC"],
+answer:"CADB"
+},
+
+{
+text:`A. herbalist<br>B. three types<br>C. witch doctor<br>D. divine healers`,
+options:["BDAC","BADC","CBAD","ACDB"],
+answer:"BADC"
+},
+
+{
+text:`A. havoc crops<br>B. locust plagues<br>C. control methods<br>D. improved observation`,
+options:["DCBA","BADC","BDAC","ABDC"],
+answer:"BADC"
+},
+
+{
+text:`A. deadlines stress<br>B. causes stress<br>C. young professionals<br>D. economy impact`,
+options:["DABC","ABCD","DCBA","CBAD"],
+answer:"CBAD"
+},
+
+{
+text:`A. dashed garden<br>B. Karen stroll<br>C. swing discovered<br>D. swinging<br>E. loved outdoors`,
+options:["BEACD","DBCAE","BDECA","BDCAE"],
+answer:"BDECA"
+},
+
+{
+text:`A. king chamber<br>B. hunters found<br>C. lad relaxed<br>D. courtiers left`,
+options:["ADCB","CBDA","ACDB","CDBA"],
+answer:"ADCB"
+},
+
+{
+text:`A. cost gym<br>B. police inaugurated<br>C. new gym opened<br>D. principal info`,
+options:["CBDA","BDCA","ADBC","DABC"],
+answer:"CBDA"
+},
+
+{
+text:`A. summit women<br>B. women rational<br>C. conference Beijing<br>D. modern woman`,
+options:["ABDC","DBCA","DBAC","BCAD"],
+answer:"DBAC"
+},
+
+{
+text:`A. sued group<br>B. researcher Levinson<br>C. surgeons time<br>D. half not sued`,
+options:["BDAC","CABD","ABCD","BCAD"],
+answer:"BDAC"
+},
+
+{
+text:`A. beach stroll<br>B. joined them<br>C. children clean<br>D. industry waste`,
+options:["DCAB","BADC","ADBC","ADCB"],
+answer:"ADCB"
+},
+
+{
+text:`A. gentleman pain<br>B. removes obstacles<br>C. avoids conflict<br>D. comforts`,
+options:["BACD","ABCD","DCBA","DBAC"],
+answer:"ABCD"
+},
+
+{
+text:`Ranga story`,
+options:["BDAC","BCAD","BCDA","BDCA"],
+answer:"BCDA"
+},
+
+{
+text:`Ashrams sentence`,
+options:[
+"The ashrams were used as the centres of knowledge and learning.",
+"As The ashrams of knowledge and learning were used the centres.",
+"Knowledge and learning were used as the centres of the ashrams.",
+"The centres of the ashrams were used as knowledge and learning."
+],
+answer:"The ashrams were used as the centres of knowledge and learning."
+},
+
+{
+text:`P. European laws<br>Q. colonies<br>R. missionary<br>S. welfare services`,
+options:["PRSQ","QSPR","QPRS","PSQR"],
+answer:"QSPR"
+},
+
+{
+text:`P. fish food<br>Q. floating cells<br>R. capture organisms<br>S. corals predators`,
+options:["RSPQ","RPQS","PQRS","SRPQ"],
+answer:"SRPQ"
+},
+
+{
+text:`P. little time<br>Q. long hours<br>R. low incomes<br>S. lose out`,
+options:["SPQR","RPQS","PQSR","RQSP"],
+answer:"RQSP"
+},
+
+{
+text:`Flick through images`,
+options:["RSQP","PSRQ","PQRS","PRSQ"],
+answer:"PSRQ"
+}
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion(){
+
+let q = questions[currentQuestion];
+
+// LEFT SIDE TEXT
+document.getElementById("questionText").innerHTML = `
+<h3>Question ${currentQuestion+1}</h3>
+<p>${q.text}</p>
+`;
+
+// RIGHT SIDE OPTIONS
+let html = `<div class="question">
+<b>Choose correct order:</b><br>`;
+
+q.options.forEach((opt,i)=>{
+html += `
+<div class="option">
+<input type="radio" name="option" value="${opt}"> ${opt}
+</div>`;
+});
+
+html += `<button onclick="nextQuestion()">Next</button>
+<div id="analysis"></div>
+</div>`;
+
+document.getElementById("quizArea").innerHTML = html;
+}
+
+function nextQuestion(){
+
+let selected = document.querySelector('input[name="option"]:checked');
+let analysis = document.getElementById("analysis");
+
+if(!selected){
+alert("Select answer first!");
+return;
+}
+
+if(selected.value == questions[currentQuestion].answer){
+score++;
+analysis.innerHTML="<span class='correct'>✔ Correct</span>";
+}else{
+analysis.innerHTML="<span class='wrong'>✘ Wrong</span><br>Correct: "+questions[currentQuestion].answer;
+}
+
+setTimeout(()=>{
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+loadQuestion();
+}else{
+document.getElementById("quizArea").innerHTML=
+"<div class='result'>Final Score: "+score+" / "+questions.length+"</div>";
+document.getElementById("questionText").innerHTML="<h2>Quiz Finished</h2>";
+}
+},1000);
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

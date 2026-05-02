@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SSC Parajumble Quiz</title>
+
+<style>
+body{margin:0;font-family:Arial;}
+.header{background:#2f3e75;color:white;padding:15px;font-size:18px;}
+
+.container{display:flex;height:90vh;}
+
+.leftPanel{
+width:50%;
+padding:20px;
+border-right:2px solid #ccc;
+overflow-y:auto;
+background:#f7f7f7;
+}
+
+.rightPanel{
+width:50%;
+padding:20px;
+overflow-y:auto;
+}
+
+.question{
+margin-bottom:25px;
+padding:15px;
+border:1px solid #ddd;
+border-radius:6px;
+background:white;
+}
+
+.option{margin:8px 0;}
+
+button{
+padding:10px 25px;
+background:#2f3e75;
+color:white;
+border:none;
+cursor:pointer;
+font-size:16px;
+}
+
+.correct{color:green;font-weight:bold;}
+.wrong{color:red;font-weight:bold;}
+
+.result{margin-top:20px;font-size:18px;font-weight:bold;}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+SSC Parajumble Practice (Q1-25)
+</div>
+
+<div class="container">
+
+<div class="leftPanel" id="questionText"></div>
+
+<div class="rightPanel" id="quizArea"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+text:`a. urban population rising<br>
+b. India growth data<br>
+c. US vs India urban<br>
+d. still smaller %`,
+options:["dbac","acbd","bdca","bdac"],
+answer:"bdac"
+},
+
+{
+text:`A. seasick<br>
+B. world tour<br>
+C. nervous flyer<br>
+D. wanted to go`,
+options:["BADC","ADBC","CADB","DBCA"],
+answer:"DBCA"
+},
+
+{
+text:`a. obstacle<br>
+b. contamination risk<br>
+c. CDS analysis<br>
+d. improper handling<br>
+e. evidence`,
+options:["eacdb","acebd","aecdb","abcde"],
+answer:"aecdb"
+},
+
+{
+text:`A. White Noise story<br>
+B. author description<br>
+C. consider author<br>
+D. Netflix film`,
+options:["ADBC","CDAB","DABC","BADC"],
+answer:"DABC"
+},
+
+{
+text:`Did you know men commit...`,
+options:[
+"a,d,c,e,g,f,i,h,b,k,j",
+"a,d,c,e,f,i,h,g,k,j,b",
+"a,d,b,e,f,i,h,c,g,k,j",
+"a,d,e,k,f,i,h,b,g,j,c"
+],
+answer:"a,d,c,e,f,i,h,g,k,j,b"
+},
+
+{
+text:`I can't bear pictures of dogs...`,
+options:[
+"a,k,b,h,d,i,j,g,f,c,e",
+"a,j,b,c,d,i,e,k,g,f,h",
+"a,b,h,i,e,j,k,f,g,c,d",
+"a,g,b,c,h,d,i,e,j,k,f"
+],
+answer:"a,b,h,i,e,j,k,f,g,c,d"
+},
+
+{
+text:`A. concert expensive<br>
+B. watch favourite<br>
+C. money<br>
+D. waste parents<br>
+E. artist performance<br>
+F. sacrificed chance`,
+options:["FADECB","BADECF","FACEDB","ADCFBE"],
+answer:"FACEDB"
+},
+
+{
+text:`A. leaped water<br>
+B. ship shore<br>
+C. as soon as<br>
+D. soldier`,
+options:["BDAC","ACBD","CBDA","DACB"],
+answer:"CBDA"
+},
+
+{
+text:`A. suburbs<br>
+B. one evening<br>
+C. autumn leaf<br>
+D. golden leaf<br>
+E. walk snowy<br>
+F. tree`,
+options:["BADECF","BEADCF","CAFEDB","CABEDF"],
+answer:"BADECF"
+},
+
+{
+text:`A. fell dead<br>
+B. stunned movement<br>
+C. busy bazaar<br>
+D. silenced noise<br>
+E. blast<br>
+F. bodies`,
+options:["CABEDF","EDCBFA","BADFEC","FACEDB"],
+answer:"EDCBFA"
+},
+
+{
+text:`A. lying bed<br>
+B. postman<br>
+C. news legacy<br>
+D. luck keeps`,
+options:["BDAC","DABC","BDCA","ADBC"],
+answer:"DABC"
+},
+
+{
+text:`Bihu festival sequence`,
+options:["EDBC","CBED","CBDE","ECDB"],
+answer:"ECDB"
+},
+
+{
+text:`Engineering girl story`,
+options:["CBDE","ECDB","CBED","BDEC"],
+answer:"CBED"
+},
+
+{
+text:`Mother advice`,
+options:["CBAD","CDBA","ACBD","BDAC"],
+answer:"CBAD"
+},
+
+{
+text:`House description`,
+options:["ACBD","BDAC","ABDC","CDBA"],
+answer:"ABDC"
+},
+
+{
+text:`Vacation story`,
+options:["BCDA","ABDC","CBAD","DBCA"],
+answer:"BCDA"
+},
+
+{
+text:`Tea plantation`,
+options:["BDAC","DCBA","CADB","ADCB"],
+answer:"CADB"
+},
+
+{
+text:`Mother's day`,
+options:["BDAC","BCDA","DABC","CADB"],
+answer:"BCDA"
+},
+
+{
+text:`Students result`,
+options:[
+"The students their eagerly awaited results.",
+"The awaited eagerly results their students.",
+"Eagerly awaited the students their results.",
+"The students eagerly awaited their results."
+],
+answer:"The students eagerly awaited their results."
+},
+
+{
+text:`A. fell before me<br>
+B. carcass<br>
+C. suddenly<br>
+D. heart skipped`,
+options:["BACD","CDBA","ABCD","DCBA"],
+answer:"CDBA"
+},
+
+{
+text:`A. silicon valley<br>
+B. failure rate<br>
+C. cultures lost<br>
+D. drug cost`,
+options:["BADC","DCBA","DBAC","ACDB"],
+answer:"DBAC"
+},
+
+{
+text:`A. hierarchy<br>
+B. services<br>
+C. rewards given<br>
+D. not economic`,
+options:["ABDC","ADBC","CADB","CBAD"],
+answer:"CADB"
+},
+
+{
+text:`Poststructuralist`,
+options:["ABCD","ADCB","BCAD","CABD"],
+answer:"ADCB"
+},
+
+{
+text:`Madurai`,
+options:["SPQR","SQPR","SRPQ","SQRP"],
+answer:"SQRP"
+},
+
+{
+text:`Earth water world`,
+options:["BDAC","BCAD","ABDC","ABCD"],
+answer:"BDAC"
+}
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion(){
+
+let q = questions[currentQuestion];
+
+// LEFT SIDE TEXT
+document.getElementById("questionText").innerHTML = `
+<h3>Question ${currentQuestion+1}</h3>
+<p>${q.text}</p>
+`;
+
+// RIGHT SIDE OPTIONS
+let html = `<div class="question">
+<b>Choose correct order:</b><br>`;
+
+q.options.forEach((opt,i)=>{
+html += `
+<div class="option">
+<input type="radio" name="option" value="${opt}"> ${opt}
+</div>`;
+});
+
+html += `<button onclick="nextQuestion()">Next</button>
+<div id="analysis"></div>
+</div>`;
+
+document.getElementById("quizArea").innerHTML = html;
+}
+
+function nextQuestion(){
+
+let selected = document.querySelector('input[name="option"]:checked');
+let analysis = document.getElementById("analysis");
+
+if(!selected){
+alert("Select answer first!");
+return;
+}
+
+if(selected.value == questions[currentQuestion].answer){
+score++;
+analysis.innerHTML="<span class='correct'>✔ Correct</span>";
+}else{
+analysis.innerHTML="<span class='wrong'>✘ Wrong</span><br>Correct: "+questions[currentQuestion].answer;
+}
+
+setTimeout(()=>{
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+loadQuestion();
+}else{
+document.getElementById("quizArea").innerHTML=
+"<div class='result'>Final Score: "+score+" / "+questions.length+"</div>";
+document.getElementById("questionText").innerHTML="<h2>Quiz Finished</h2>";
+}
+},1000);
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
